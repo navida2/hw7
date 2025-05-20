@@ -40,8 +40,13 @@ void ShellSorter::gapInsertionSort(vector<string> & avector, int start, int gap)
 void ShellSorter::shellSort(vector<string> & avector);
 void ShellSorter::sort() override;
 
-ostream & operator << (ostream & out, Sorter & L);
-void error(string word, string msg);
+ostream & operator << (ostream & out, Sorter & L){
+    L.print(out);
+    return out;
+}
+void error(string word, string msg){
+    cout<<"Error - "<<msg<<word<<endl;
+}
 void measure_partition(int k, string file_name, Sorter & L);
 void measure_partitions(string file_name, Sorter & L);
 void measure_sorters(string input_file);
