@@ -1,43 +1,44 @@
 #include "sorter.h"
 #include <iostream>
+#include <vector>
 
 using namespace std;
 
 //sorter functions
-void fill(int count, string file_name);
-void print(ostream & out);
-bool verify_sorted();
+void Sorter::fill(int count, string file_name);
+void Sorter::print(ostream & out);
+bool Sorter::verify_sorted();
 
 //INSERTION SROTER FUNCTIONS
-static void insertionsort(vector<string>& vec, int low, int high);
-void sort() override;
+void InsertionSorter::insertionsort(vector<string>& vec, int low, int high);
+void InsertionSorter::sort() override;
 
 //QUICK SORT FUNCITONS
-static string select_pivot(vector<string>& vec, int low, int high);
-static int partition(vector<string>& vec, int low, int high);
-static void quicksort(vector<string>& vec, int low, int high);
-void sort() override;
+string QuickSorter::select_pivot(vector<string>& vec, int low, int high);
+int QuickSorter::partition(vector<string>& vec, int low, int high);
+void QuickSorter::quicksort(vector<string>& vec, int low, int high);
+void QuickSorter::sort() override;
 
 //heap sorter funciton
-static void heapify(vector<string>& vec, int high, int root);
-static void heapsort(vector<string>& vec, int low, int high);
-void sort() override;
+void HeapSorter::heapify(vector<string>& vec, int high, int root);
+void HeapSorter::heapsort(vector<string>& vec, int low, int high);
+void HeapSorter::sort() override;
 
 
 //intro sort
-static void introsort(vector<string>& vec, int low, int high);
-void sort() override;
+void IntroSorter::introsort(vector<string>& vec, int low, int high);
+void IntroSorter::sort() override;
 
 //stl sorter
-void sort() override;
+void STLSorter::sort() override;
 
 //stable sorter
-void sort() override;
+void StableSorter::sort() override;
 
 //shell sorter
-void gapInsertionSort(vector<string> & avector, int start, int gap);
-void shellSort(vector<string> & avector);
-void sort() override;
+void ShellSorter::gapInsertionSort(vector<string> & avector, int start, int gap);
+void ShellSorter::shellSort(vector<string> & avector);
+void ShellSorter::sort() override;
 
 ostream & operator << (ostream & out, Sorter & L);
 void error(string word, string msg);
