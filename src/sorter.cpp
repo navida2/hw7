@@ -152,7 +152,18 @@ void StableSorter::sort(){
 }
 
 //shell sorter ED discussion abou this not inplemented so understand the code and put it inot here
-void ShellSorter::gapInsertionSort(vector<string> & avector, int start, int gap);
+void ShellSorter::gapInsertionSort(vector<string> & avector, int start, int gap){
+    int sz =avector.size();
+    for(int i=start+gap; i<sz; i+=gap){
+        string currentvalue=avector[i];
+        int position=i;
+        while(position>=gap && avector[position-gap]>currentvalue){
+            avector[position] =avector[position-gap];
+            positions-=gap;
+        }
+        avector[position]=currentvalue;
+    }
+}
 void ShellSorter::shellSort(vector<string> & avector){
     int subvectorcount = avector.size()/2;
     while(subvectorcount>0){
