@@ -1,7 +1,10 @@
 #include "sorter.h"
 #include <iostream>
 #include <vector>
-
+#include <fstream>
+#include <algorithm>
+#include <cmath>
+#include "timer.h"
 using namespace std;
 
 //sorter functions
@@ -10,19 +13,20 @@ void Sorter::fill(int count, string file_name){
     ifstream f(file_name);
     string l;
     vec.clear();
-    for(;vec.size()<count && getline(f,l);){
+    for(;static_cast<int>(vec.size())<count && getline(f,l);){
         vec.push_back(l);
     }
     f.close();
+}
 void Sorter::print(ostream & out){
     for(auto c: vec){
         out<<c<<" ";
     }
 }
-}
+
 bool Sorter::verify_sorted(){
     //here i looop from 0-size-1 and then check if the prev elem is greater than the next eleme if then return false
-    for(int i=0;i<vec.size();++i){
+    for(int i=0;i<static_cast<int>(vec.size());++i){
         string current = vec[i];
         string next = vec[i+1];
         if(current>next){
@@ -88,10 +92,10 @@ int QuickSorter::partition(vector<string>& vec, int low, int high){
     //so basically loop and move so lower stuff on ledft higher stuff on right
     while(true){
         while(vec[lower]<pivot){
-            below++;
+            lower++;
         }
         while(vec[upper]>pivot){
-            above--;
+            upper--;
         }
         //ok so basic we move below and above to find an elemenet that needs to be swapped so paritions are in correct order
         if(lower<upper){
@@ -102,7 +106,7 @@ int QuickSorter::partition(vector<string>& vec, int low, int high){
             break;
         }
     }
-    return below;
+    return lower;
 }
 void QuickSorter::quicksort(vector<string>& vec, int low, int high){
     //recursive func
@@ -141,8 +145,8 @@ void HeapSorter::heapsort(vector<string>& vec, int low, int high){
     //swapps last unsorted elem with the largest
         //here build da max heap den replace the sindex 0 with the size 
     int vec_size = vec.size();
-    for(int i =0 vec_size/2-1;i>=0;--root){//max the heap to get largest elem
-        heapify(vec,vec_size,root)
+    for(int i = (high-low+high)/2-1;i>=0;--i){//max the heap to get largest elem
+        heapify(vec,vec_size,i);
     }
     for (int k=vec_size-1; k>0;--k){
         swap(vec[0], vec[k]);
@@ -156,7 +160,7 @@ void HeapSorter::sort(){
 
 
 //intro sort
-void helper_for_intro(vector<string>& vec, int low, int dept){
+void helper_for_intro(vector<string>& vec, int low,int high, int dept){
     if (high-low<=12){
         InsertionSorter::insertionsort(vec,low,high);
         return;
@@ -167,14 +171,14 @@ void helper_for_intro(vector<string>& vec, int low, int dept){
     }
 
     int piv = QuickSorter::partition(vec,low,high);
-    quicksort(vec,low,piv-1,dept-1);
-    quicksort(vec,pivot+1,high dept-1);
+    helper_for_intro(vec,low,piv-1,dept-1);
+    helper_for_intro(vec,piv+1,high, dept-1);
 }
 void IntroSorter::introsort(vector<string>& vec, int low, int high){
     //quicksort if recursion too much then heapsort
     int dept = 2*log(high-low +1);
     //call da helper
-    helper_for_intro(vec,low,dept);
+    helper_for_intro(vec,low,high,dept);
 }
 void IntroSorter::sort(){
     introsort(vec,0,vec.size()-1);
@@ -185,14 +189,14 @@ void STLSorter::sort(){
     //use auto to get starting and ending points den call the stl srot function
     auto starting_point = vec.begin();
     auto ending_point = vec.end();
-    sort(starting_point, ending_point);
+    std::sort(starting_point, ending_point);
 }
 
 //stable sorter
 void StableSorter::sort(){
     auto starting_point = vec.begin();
     auto ending_point = vec.end();
-    stable_sort(starting_point, ending_point);
+    std::stable_sort(starting_point, ending_point);
 }
 
 //shell sorter ED discussion abou this not inplemented so understand the code and put it inot here
