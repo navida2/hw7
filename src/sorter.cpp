@@ -146,7 +146,17 @@ void HeapSorter::sort(){
 
 
 //intro sort
-void IntroSorter::introsort(vector<string>& vec, int low, int high);
+void IntroSorter::introsort(vector<string>& vec, int low, int high){
+    //here build da max heap den replace the sindex 0 with the size 
+    int vec_size = vec.size();
+    for(int i =0 vec_size/2-1;i>=0;--root){//max the heap to get largest elem
+        heapify(vec,vec_size,root)
+    }
+    for (int k=vec_size-1; k>0;--k){
+        swap(vec[0], vec[k]);
+        heapify(vec,k,0);
+    }
+}
 void IntroSorter::sort(){
     introsort(vec,0,vec.size()-1);
 }
