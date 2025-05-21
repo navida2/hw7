@@ -212,7 +212,19 @@ ostream & operator << (ostream & out, Sorter & L){
 void error(string word, string msg){
     cout<<"Error - "<<msg<<word<<endl;
 }
-void measure_partition(int k, string file_name, Sorter & L);
+void measure_partition(int k, string file_name, Sorter & L){
+    Timer t; //EDIT THIS
+    double eTime;
+    ifstream in(file_name);
+    int limit = k *NWORDS /10;
+    t.start();
+    for (string word; (in>>word)&&limit>0; --limit){
+        L.remove(word);
+    }
+    t.elapsedUserTime(eTime);
+    in.close();
+    cout<<"\t\tS = " <<eTime<<endl;
+}
 void measure_partitions(string file_name, Sorter & L){
     cout<<L.name<<endl;
     for(int K=1;K<=10;++K){
