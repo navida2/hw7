@@ -157,7 +157,8 @@ void HeapSorter::sort(){
 
 //intro sort
 void IntroSorter::introsort(vector<string>& vec, int low, int high){
-
+    //quicksort if recursion too much then heapsort
+    int dept = 2*log(high-low +1);
 }
 void IntroSorter::sort(){
     introsort(vec,0,vec.size()-1);
@@ -212,5 +213,14 @@ void error(string word, string msg){
     cout<<"Error - "<<msg<<word<<endl;
 }
 void measure_partition(int k, string file_name, Sorter & L);
-void measure_partitions(string file_name, Sorter & L);
+void measure_partitions(string file_name, Sorter & L){
+    cout<<L.name<<endl;
+    for(int K=1;K<=10;++K){
+        cout<<"\tK = "<<K<<endl;
+        measure_partition(k, file_name, L);
+        if(!L.is_empty()){
+            error(L.name, "is not empty");
+        }
+    }
+}
 void measure_sorters(string input_file);
