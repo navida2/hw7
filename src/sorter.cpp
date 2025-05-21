@@ -156,9 +156,18 @@ void HeapSorter::sort(){
 
 
 //intro sort
+void helper_for_intro(vector<string>& vec, int low, int dept){
+    if (high-low<=12){
+        InsertionSorter::insertionsort(vec,low,high);
+        return;
+    }
+    if(dept)
+}
 void IntroSorter::introsort(vector<string>& vec, int low, int high){
     //quicksort if recursion too much then heapsort
     int dept = 2*log(high-low +1);
+    //call da helper
+    helper_for_intro(vec,low,dept);
 }
 void IntroSorter::sort(){
     introsort(vec,0,vec.size()-1);
