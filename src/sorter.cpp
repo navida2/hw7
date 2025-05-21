@@ -103,8 +103,18 @@ int QuickSorter::partition(vector<string>& vec, int low, int high){
         }
     }
 }
-void QuickSorter::quicksort(vector<string>& vec, int low, int high);
-void QuickSorter::sort() override;
+void QuickSorter::quicksort(vector<string>& vec, int low, int high){
+    //recursive func
+    if(high>low){
+        //make sort of left and right of paritions
+        int piv = parition(vec,low,high);
+        quicksort(vec,low,piv-1);
+        quicksort(vec,piv+1,high);
+    }
+}
+void QuickSorter::sort(){
+    quicksort(vec,0,vec.size()-1);
+}
 
 //heap sorter funciton
 void HeapSorter::heapify(vector<string>& vec, int high, int root);
