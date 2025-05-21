@@ -5,13 +5,20 @@
 using namespace std;
 
 //sorter functions
-void Sorter::fill(int count, string file_name);
+void Sorter::fill(int count, string file_name){
     ///open da file and put the contents into vec
-
+    ifstream f(file_name);
+    string l;
+    vec.clear();
+    for(;vec.size()<count && getline(f,l);){
+        vec.push_back(l);
+    }
+    f.close();
 void Sorter::print(ostream & out){
     for(auto c: vec){
         out<<c<<" ";
     }
+}
 }
 bool Sorter::verify_sorted(){
     //here i looop from 0-size-1 and then check if the prev elem is greater than the next eleme if then return false
