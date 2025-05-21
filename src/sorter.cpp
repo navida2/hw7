@@ -56,8 +56,53 @@ void InsertionSorter::sort(){
 }
 
 //QUICK SORT FUNCITONS
-string QuickSorter::select_pivot(vector<string>& vec, int low, int high);
-int QuickSorter::partition(vector<string>& vec, int low, int high);
+string QuickSorter::select_pivot(vector<string>& vec, int low, int high){
+    //use the three rule
+    int mid_point = (low+high) /2;
+
+    string one = vec[low];
+    string two = vec[mid_point];
+    string three= vec[high];
+    //get the median of these
+    if(one>two){
+        swap(vec[low],vec[mid_point]);
+        one = vec[low];
+        two = vec[mid_point];
+    }
+    if(one>three){
+        swap(vec[low],vec[high]);
+        one = vec[low];
+        three = vec[high];
+    }
+    if(two>three){
+        swap(vec[mid_point],vec[high]);
+        two = vec[mid_point];
+        three = vec[high];
+    }
+    return vec[high];
+}
+int QuickSorter::partition(vector<string>& vec, int low, int high){
+    string pivot = select_pivot(vec,low,high);
+    int upper = high;
+    int lower = low;
+    //so basically loop and move so lower stuff on ledft higher stuff on right
+    while(true){
+        while(vec[below]<pivot){
+            below++;
+        }
+        while(vec[above]>pivot){
+            above--;
+        }
+        //ok so basic we move below and above to find an elemenet that needs to be swapped so paritions are in correct order
+        if(below<above){
+            swap(vec[below], vec[above]);
+
+        }
+        else{
+            break;
+        }
+    }
+}
 void QuickSorter::quicksort(vector<string>& vec, int low, int high);
 void QuickSorter::sort() override;
 
