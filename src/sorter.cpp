@@ -36,18 +36,18 @@ bool Sorter::verify_sorted(){
 void InsertionSorter::insertionsort(vector<string>& vec, int low, int high){
     //sort each element as you are going throught he list
     for(int i=low;i<=high;++i){
-        string next = vec[i+1];
+
         string previous = vec[i];
         int hole=i;
         //chec if da next is less than prev, if it is swap and copy up
-        for(vec[hole-1]>previous;hole--){}
+        for(;vec[hole-1]>previous && hole>low;hole--){
+            vec[hole] = vec[hole-1];
+        }
         
         //copy up
-        for (int k = i; k>hole; --k){
-            vec[k] = vec[k-1];
-        }
+        vec[hole] = previous;
     }
-    vec[hole] = previous;
+    
     
 }
 void InsertionSorter::sort(){
