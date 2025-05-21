@@ -87,21 +87,22 @@ int QuickSorter::partition(vector<string>& vec, int low, int high){
     int lower = low;
     //so basically loop and move so lower stuff on ledft higher stuff on right
     while(true){
-        while(vec[below]<pivot){
+        while(vec[lower]<pivot){
             below++;
         }
-        while(vec[above]>pivot){
+        while(vec[upper]>pivot){
             above--;
         }
         //ok so basic we move below and above to find an elemenet that needs to be swapped so paritions are in correct order
-        if(below<above){
-            swap(vec[below], vec[above]);
+        if(lower<upper){
+            swap(vec[lower], vec[upper]);
 
         }
         else{
             break;
         }
     }
+    return below;
 }
 void QuickSorter::quicksort(vector<string>& vec, int low, int high){
     //recursive func
@@ -119,12 +120,16 @@ void QuickSorter::sort(){
 //heap sorter funciton
 void HeapSorter::heapify(vector<string>& vec, int high, int root);
 void HeapSorter::heapsort(vector<string>& vec, int low, int high);
-void HeapSorter::sort() override;
+void HeapSorter::sort(){
+    heapsort(vec, 0, vec.size()-1);
+}
 
 
 //intro sort
 void IntroSorter::introsort(vector<string>& vec, int low, int high);
-void IntroSorter::sort() override;
+void IntroSorter::sort(){
+    introsort(vec,0,vec.size()-1)
+}
 
 //stl sorter
 void STLSorter::sort(){
@@ -144,7 +149,7 @@ void StableSorter::sort(){
 //shell sorter
 void ShellSorter::gapInsertionSort(vector<string> & avector, int start, int gap);
 void ShellSorter::shellSort(vector<string> & avector);
-void ShellSorter::sort() override;
+void ShellSorter::sort();
 
 ostream & operator << (ostream & out, Sorter & L){
     L.print(out);
