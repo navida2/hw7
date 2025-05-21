@@ -33,8 +33,27 @@ bool Sorter::verify_sorted(){
 }
 
 //INSERTION SROTER FUNCTIONS
-void InsertionSorter::insertionsort(vector<string>& vec, int low, int high);
-void InsertionSorter::sort() override;
+void InsertionSorter::insertionsort(vector<string>& vec, int low, int high){
+    //sort each element as you are going throught he list
+    for(int i=low;i<=high;++i){
+        string next = vec[i+1];
+        string previous = vec[i];
+        int hole=i;
+        //chec if da next is less than prev, if it is swap and copy up
+        for(vec[hole-1]>previous;hole--){}
+        
+        //copy up
+        for (int k = i; k>hole; --k){
+            vec[k] = vec[k-1];
+        }
+    }
+    vec[hole] = previous;
+    
+}
+void InsertionSorter::sort(){
+    //js call helper funciton her
+    insertionsort(vec,0,vec.size()-1);
+}
 
 //QUICK SORT FUNCITONS
 string QuickSorter::select_pivot(vector<string>& vec, int low, int high);
