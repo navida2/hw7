@@ -26,7 +26,7 @@ void Sorter::print(ostream & out){
 
 bool Sorter::verify_sorted(){
     //here i looop from 0-size-1 and then check if the prev elem is greater than the next eleme if then return false
-    for(int i=0;i<static_cast<int>(vec.size());++i){
+    for(int i=0;i<static_cast<int>(vec.size()) -1;++i){
         string current = vec[i];
         string next = vec[i+1];
         if(current>next){
@@ -44,7 +44,7 @@ void InsertionSorter::insertionsort(vector<string>& vec, int low, int high){
         string previous = vec[i];
         int hole=i;
         //chec if da next is less than prev, if it is swap and copy up
-        for(;vec[hole-1]>previous && hole>low;hole--){
+        for(;hole>low && vec[hole-1]>previous ;hole--){
             vec[hole] = vec[hole-1];
         }
         
