@@ -237,10 +237,15 @@ void measure_partition(int k, string file_name, Sorter & L){
     double eTime;
     ifstream in(file_name);
     int limit = k *NWORDS /10;
-    t.start();
+    
+    //double checl
+    vector<string> push_str;
     for (string word; (in>>word)&&limit>0; --limit){
-        L.remove(word);
+        push_str.push_back(word);
     }
+    L.fill(push_str.size(),file_name);
+    t.start();
+    L.sort();
     t.elapsedUserTime(eTime);
     in.close();
     cout<<"\t\tS = " <<eTime<<endl;
@@ -249,10 +254,30 @@ void measure_partitions(string file_name, Sorter & L){
     cout<<L.name<<endl;
     for(int K=1;K<=10;++K){
         cout<<"\tK = "<<K<<endl;
-        measure_partition(k, file_name, L);
-        if(!L.is_empty()){
-            error(L.name, "is not empty");
-        }
+        measure_partition(K, file_name, L);
+        // if(!L.is_empty()){
+        //     error(L.name, "is not empty");
+        // }
     }
 }
-void measure_sorters(string input_file);
+void measure_sorters(string input_file){
+    InsertionSorter insrt;
+    QuickSorter qck;
+    HeapSorter hep;
+    IntroSorter intr;
+    STLSorter stll;
+    StableSorter stbl;
+    ShellSorter shll;
+    measure_partitions(input_file,insrt);
+    measure_partitions(input_file,qck);
+    measure_partitions(input_file,hep);
+    measure_partitions(input_file,intr);
+    measure_partitions(input_file,stll);
+    measure_partitions(input_file,stbl);
+    measure_partitions(input_file,shll);
+
+
+
+
+
+}
