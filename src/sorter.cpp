@@ -6,8 +6,22 @@ using namespace std;
 
 //sorter functions
 void Sorter::fill(int count, string file_name);
-void Sorter::print(ostream & out);
-bool Sorter::verify_sorted();
+void Sorter::print(ostream & out){
+    for(auto c: vec){
+        out<<c<<" ";
+    }
+}
+bool Sorter::verify_sorted(){
+    //here i looop from 0-size-1 and then check if the prev elem is greater than the next eleme if then return false
+    for(int i=0;i<vec.size();++i){
+        string current = vec[i];
+        string next = vec[i+1];
+        if(current>next){
+            return false;
+        }
+    }
+    return true;
+}
 
 //INSERTION SROTER FUNCTIONS
 void InsertionSorter::insertionsort(vector<string>& vec, int low, int high);
