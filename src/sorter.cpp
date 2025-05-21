@@ -161,7 +161,14 @@ void helper_for_intro(vector<string>& vec, int low, int dept){
         InsertionSorter::insertionsort(vec,low,high);
         return;
     }
-    if(dept)
+    if(dept==0){
+        HeapSorter::heapsort(vec,low,high);
+        return;
+    }
+
+    int piv = QuickSorter::partition(vec,low,high);
+    quicksort(vec,low,piv-1,dept-1);
+    quicksort(vec,pivot+1,high dept-1);
 }
 void IntroSorter::introsort(vector<string>& vec, int low, int high){
     //quicksort if recursion too much then heapsort
