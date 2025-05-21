@@ -139,15 +139,7 @@ void HeapSorter::heapify(vector<string>& vec, int high, int root){
 }
 void HeapSorter::heapsort(vector<string>& vec, int low, int high){
     //swapps last unsorted elem with the largest
-}
-void HeapSorter::sort(){
-    heapsort(vec, 0, vec.size()-1);
-}
-
-
-//intro sort
-void IntroSorter::introsort(vector<string>& vec, int low, int high){
-    //here build da max heap den replace the sindex 0 with the size 
+        //here build da max heap den replace the sindex 0 with the size 
     int vec_size = vec.size();
     for(int i =0 vec_size/2-1;i>=0;--root){//max the heap to get largest elem
         heapify(vec,vec_size,root)
@@ -156,6 +148,16 @@ void IntroSorter::introsort(vector<string>& vec, int low, int high){
         swap(vec[0], vec[k]);
         heapify(vec,k,0);
     }
+}
+
+void HeapSorter::sort(){
+    heapsort(vec, 0, vec.size()-1);
+}
+
+
+//intro sort
+void IntroSorter::introsort(vector<string>& vec, int low, int high){
+
 }
 void IntroSorter::sort(){
     introsort(vec,0,vec.size()-1);
