@@ -118,8 +118,13 @@ void QuickSorter::sort(){
 }
 
 //heap sorter funciton
-void HeapSorter::heapify(vector<string>& vec, int high, int root);
-void HeapSorter::heapsort(vector<string>& vec, int low, int high);
+//take largest element and put it in list over and over
+void HeapSorter::heapify(vector<string>& vec, int high, int root){
+    //gets largest element and makes it index 0
+}
+void HeapSorter::heapsort(vector<string>& vec, int low, int high){
+    //swapps last unsorted elem with the largest
+}
 void HeapSorter::sort(){
     heapsort(vec, 0, vec.size()-1);
 }
@@ -146,10 +151,20 @@ void StableSorter::sort(){
     stable_sort(starting_point, ending_point);
 }
 
-//shell sorter
+//shell sorter ED discussion abou this not inplemented so understand the code and put it inot here
 void ShellSorter::gapInsertionSort(vector<string> & avector, int start, int gap);
-void ShellSorter::shellSort(vector<string> & avector);
-void ShellSorter::sort();
+void ShellSorter::shellSort(vector<string> & avector){
+    int subvectorcount = avector.size()/2;
+    while(subvectorcount>0){
+        for (int startposition=0; startposition<subvectorcount; startposition++){
+            gapInsertionSort(avector,startposition,subvectorcount);
+            subvectorcount = subvectorcount/2
+        }
+    }
+}
+void ShellSorter::sort(){
+    shellSort(vec);
+}
 
 ostream & operator << (ostream & out, Sorter & L){
     L.print(out);
