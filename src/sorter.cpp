@@ -6,6 +6,8 @@ using namespace std;
 
 //sorter functions
 void Sorter::fill(int count, string file_name);
+    ///open da file and put the contents into vec
+
 void Sorter::print(ostream & out){
     for(auto c: vec){
         out<<c<<" ";
@@ -44,10 +46,19 @@ void IntroSorter::introsort(vector<string>& vec, int low, int high);
 void IntroSorter::sort() override;
 
 //stl sorter
-void STLSorter::sort() override;
+void STLSorter::sort(){
+    //use auto to get starting and ending points den call the stl srot function
+    auto starting_point = vec.begin();
+    auto ending_point = vec.end();
+    sort(starting_point, ending_point);
+}
 
 //stable sorter
-void StableSorter::sort() override;
+void StableSorter::sort(){
+    auto starting_point = vec.begin();
+    auto ending_point = vec.end();
+    stable_sort(starting_point, ending_point);
+}
 
 //shell sorter
 void ShellSorter::gapInsertionSort(vector<string> & avector, int start, int gap);
