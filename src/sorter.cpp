@@ -129,10 +129,10 @@ void HeapSorter::heapify(vector<string>& vec, int high, int root){
     int left_child = 2*root +1; //(root is 0 then left child should be 2(0)+1 = 1)
     int right_child =2*root+2; //same mumbo jumbo here except its 2 not 1
     //NOW WE CHECK IF THE ROOT IS GREATER THEN THE LEFT AND RIGHT IF NOT SWAP
-    if(left_child<high && vec[left_child]>vec[root]){
+    if(left_child<high && vec[left_child]>vec[roots]){
         roots = left_child;
     }
-    if(right_child< high && vec[right_child]>vec[root]){
+    if(right_child< high && vec[right_child]>vec[roots]){
         roots = right_child;
     }
     if (roots!=root){
