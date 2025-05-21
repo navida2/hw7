@@ -108,7 +108,7 @@ void QuickSorter::quicksort(vector<string>& vec, int low, int high){
     //recursive func
     if(high>low){
         //make sort of left and right of paritions
-        int piv = parition(vec,low,high);
+        int piv = partition(vec,low,high);
         quicksort(vec,low,piv-1);
         quicksort(vec,piv+1,high);
     }
@@ -121,6 +121,21 @@ void QuickSorter::sort(){
 //take largest element and put it in list over and over
 void HeapSorter::heapify(vector<string>& vec, int high, int root){
     //gets largest element and makes it index 0
+    int roots = root;
+    int left_child = 2*root +1; //(root is 0 then left child should be 2(0)+1 = 1)
+    int right_child =2*root+2; //same mumbo jumbo here except its 2 not 1
+    //NOW WE CHECK IF THE ROOT IS GREATER THEN THE LEFT AND RIGHT IF NOT SWAP
+    if(vec[left_child]>vec[root]){
+        roots = left_child;
+    }
+    if(vec[right_child]>vec[root]){
+        roots = right_child;
+    }
+    if (roots!=root){
+        swap(vec[root], vec[roots]);
+        heapify(vec,high,roots);
+    }
+    
 }
 void HeapSorter::heapsort(vector<string>& vec, int low, int high){
     //swapps last unsorted elem with the largest
@@ -133,7 +148,7 @@ void HeapSorter::sort(){
 //intro sort
 void IntroSorter::introsort(vector<string>& vec, int low, int high);
 void IntroSorter::sort(){
-    introsort(vec,0,vec.size()-1)
+    introsort(vec,0,vec.size()-1);
 }
 
 //stl sorter
@@ -159,7 +174,7 @@ void ShellSorter::gapInsertionSort(vector<string> & avector, int start, int gap)
         int position=i;
         while(position>=gap && avector[position-gap]>currentvalue){
             avector[position] =avector[position-gap];
-            positions-=gap;
+            position-=gap;
         }
         avector[position]=currentvalue;
     }
@@ -169,7 +184,7 @@ void ShellSorter::shellSort(vector<string> & avector){
     while(subvectorcount>0){
         for (int startposition=0; startposition<subvectorcount; startposition++){
             gapInsertionSort(avector,startposition,subvectorcount);
-            subvectorcount = subvectorcount/2
+            subvectorcount = subvectorcount/2;
         }
     }
 }
