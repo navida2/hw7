@@ -237,13 +237,9 @@ void measure_partition(int k, string file_name, Sorter & L){
     double eTime;
     ifstream in(file_name);
     int limit = k *NWORDS /10;
-    
     //double checl
-    vector<string> push_str;
-    for (string word; (in>>word)&&limit>0; --limit){
-        push_str.push_back(word);
-    }
-    L.fill(push_str.size(),file_name);
+    //removed the loop since it was repetitive
+    L.fill(limit,file_name);
     t.start();
     L.sort();
     t.elapsedUserTime(eTime);
